@@ -52,8 +52,13 @@ test.describe('booking', () => {
 
   test('invalid form: inline errors appear and the step does not advance', async ({ page }) => {
     await page.goto('/book');
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page.getByRole('alert').filter({ hasText: 'Please choose a consultation type.' })).toBeVisible();
+    // A click that lands before hydration does nothing, so retry the first one until the page responds.
+    await expect(async () => {
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await expect(page.getByRole('alert').filter({ hasText: 'Please choose a consultation type.' })).toBeVisible({
+        timeout: 1000,
+      });
+    }).toPass();
 
     await page.getByText('General Enquiry', { exact: true }).click();
     await page.getByText('In person (Kensington & Bayswater)', { exact: true }).click();
