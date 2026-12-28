@@ -68,4 +68,12 @@ export const work = {
     aspect: 'portrait',
     focus: { x: 40, y: 56 },
   },
+  braceletPortrait: {
+    src: '/work/four-aces-bracelet-portrait.jpg',
+    width: 1438,
+    height: 1917,
+    alt: 'Four Aces Bracelet: gold curb-link bracelet with four playing-card ace plates (clubs, spades, hearts and diamonds), held in a hand',
+    aspect: 'portrait',
+    focus: { x: 52, y: 56 },
+  },
 } satisfies Record<string, ImageAsset>;

@@ -8,7 +8,7 @@ export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'i
 
 export const consultationStepSchema = z.object({
   consultationType: z.enum(consultationTypeIds, { error: 'Please choose a consultation type' }),
-  format: z.enum(['IN_STUDIO', 'VIDEO'], { error: 'Please choose in-studio or video' }),
+  format: z.enum(['IN_STUDIO', 'VIDEO'], { error: 'Please choose in person or video call' }),
 });
 
 export const slotStepSchema = z.object({

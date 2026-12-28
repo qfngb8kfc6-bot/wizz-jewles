@@ -31,7 +31,11 @@ export function Gallery({ images, name, morphName }: GalleryProps) {
         onClick={() => setOpen(true)}
         data-cursor="Zoom"
         aria-label={`Open ${name} image ${active + 1} of ${images.length} full screen`}
-        className="group relative block w-full bg-night p-3 text-left sm:p-4"
+        className={cn(
+          'group relative block w-full bg-night p-3 text-left sm:p-4',
+          // Portrait phone shots are ~1400–1800px wide: cap them so they are never shown above native resolution.
+          current.aspect === 'portrait' && 'max-w-[36rem]',
+        )}
       >
         <ViewTransition name={morphName} share="morph" default="none">
           <Photo
@@ -56,24 +60,26 @@ export function Gallery({ images, name, morphName }: GalleryProps) {
         </span>
       </button>
 
-      <ul className="mt-4 flex gap-3" aria-label="Choose image">
-        {images.map((img, i) => (
-          <li key={img.src}>
-            <button
-              type="button"
-              onClick={() => setActive(i)}
-              aria-label={`Show image ${i + 1}: ${img.alt}`}
-              aria-pressed={i === active}
-              className={cn(
-                'relative block size-20 overflow-hidden border bg-night p-1 transition-colors duration-300 sm:size-24',
-                i === active ? 'border-gold-bright' : 'border-transparent hover:border-ice/30',
-              )}
-            >
-              <Photo image={img} ratio="1 / 1" sizes="96px" />
-            </button>
-          </li>
-        ))}
-      </ul>
+      {images.length > 1 ? (
+        <ul className="mt-4 flex gap-3" aria-label="Choose image">
+          {images.map((img, i) => (
+            <li key={img.src}>
+              <button
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={`Show image ${i + 1}: ${img.alt}`}
+                aria-pressed={i === active}
+                className={cn(
+                  'relative block size-20 overflow-hidden border bg-night p-1 transition-colors duration-300 sm:size-24',
+                  i === active ? 'border-gold-bright' : 'border-transparent hover:border-ice/30',
+                )}
+              >
+                <Photo image={img} ratio="1 / 1" sizes="96px" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <Lightbox
         images={images}

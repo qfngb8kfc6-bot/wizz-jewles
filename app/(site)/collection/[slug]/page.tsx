@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import { Reveal } from '@/components/motion/reveal';
 import { RiseText } from '@/components/motion/rise-text';
 import { Gallery } from '@/components/sections/collection/gallery';
-import { PieceCard } from '@/components/sections/collection/piece-card';
+import { cardRatio, PieceCard } from '@/components/sections/collection/piece-card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight } from '@/components/ui/icons';
 import { DiamondDivider } from '@/components/visual/ornaments';
@@ -131,9 +131,15 @@ async function PieceContent({ params }: Pick<PageProps<'/collection/[slug]'>, 'p
           <h2 id="more-title" className="font-display text-display-md">
             More from the bench
           </h2>
-          <div className="mt-14 grid gap-14 sm:grid-cols-2 lg:gap-16">
+          <div className="mt-14 grid items-start gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
             {others.map((p) => (
-              <PieceCard key={p.slug} piece={p} image={p.images[0]} ratio="4 / 3" sizes="(min-width: 640px) 45vw, 92vw" />
+              <PieceCard
+                key={p.slug}
+                piece={p}
+                image={p.images[0]}
+                ratio={cardRatio[p.images[0].aspect]}
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+              />
             ))}
           </div>
         </div>

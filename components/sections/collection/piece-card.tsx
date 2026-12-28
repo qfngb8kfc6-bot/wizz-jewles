@@ -6,6 +6,12 @@ import type { ImageAsset } from '@/content/images';
 import type { Piece } from '@/content/pieces';
 import { cn } from '@/lib/cn';
 
+/**
+ * Card frame for a photo's shape: close to native, so the piece fills the
+ * frame without being cropped beyond its resolution.
+ */
+export const cardRatio = { landscape: '3 / 2', square: '1 / 1', portrait: '4 / 5' } as const;
+
 interface PieceCardProps {
   piece: Piece;
   image?: ImageAsset;
