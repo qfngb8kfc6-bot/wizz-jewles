@@ -22,6 +22,7 @@ const closeUpFocus = [
   { x: 50, y: 45 },
   { x: 55, y: 50 },
   { x: 44, y: 46 },
+  { x: 52, y: 52 },
 ];
 
 export default function BespokePage() {
@@ -35,12 +36,12 @@ export default function BespokePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
       <PageHero {...bespoke.hero} />
 
-      {/* Three close-up crops of the real work, side by side. */}
+      {/* Close-up crops of each piece, side by side. */}
       <section aria-label="Close-ups" className="bg-void pb-8">
-        <div className="container-lux grid grid-cols-3 items-start gap-3 sm:gap-6">
+        <div className="container-lux grid grid-cols-2 items-start gap-3 sm:grid-cols-4 sm:gap-6">
           {pieces.map((p, i) => (
-            <div key={p.slug} className="bg-night p-1.5 sm:p-3" style={{ marginTop: i === 1 ? '3rem' : 0 }}>
-              <Photo image={p.images[0]} ratio="4 / 3" focus={closeUpFocus[i]} sizes="(min-width: 640px) 30vw, 32vw" />
+            <div key={p.slug} className="bg-night p-1.5 sm:p-3" style={{ marginTop: i % 2 === 1 ? '3rem' : 0 }}>
+              <Photo image={p.images[0]} ratio="4 / 3" focus={closeUpFocus[i]} sizes="(min-width: 640px) 23vw, 46vw" />
             </div>
           ))}
         </div>

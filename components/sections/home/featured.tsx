@@ -2,18 +2,11 @@ import { Reveal } from '@/components/motion/reveal';
 import { SplitText } from '@/components/motion/split-text';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from '@/components/ui/icons';
-import { PieceCard } from '@/components/sections/collection/piece-card';
+import { cardRatio, PieceCard } from '@/components/sections/collection/piece-card';
 import { LineDiamond } from '@/components/visual/ornaments';
 import { home } from '@/content/home';
 import { pieces } from '@/content/pieces';
 import { HorizontalTrack } from './horizontal-track';
-
-/**
- * Each card uses the piece's hero shot at a frame close to its native shape,
- * so the jewellery fills the frame without upscaling: the chain in particular
- * always uses the landscape shot (the portrait one is mostly T-shirt).
- */
-const cardRatio = { landscape: '3 / 2', square: '1 / 1', portrait: '4 / 5' } as const;
 
 export function Featured() {
   const f = home.featured;

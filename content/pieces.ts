@@ -1,5 +1,5 @@
 /**
- * The collection: the three pieces the studio has photographed.
+ * The collection: the pieces the studio has photographed.
  * Add a piece by adding an entry here and its photos to /public/work.
  */
 import type { ConsultationTypeId } from '@/config/consultations';
@@ -9,7 +9,7 @@ export interface Piece {
   slug: string;
   name: string;
   /** Display label: Grillz · Chains · Rings · Pendants · Custom. */
-  category: 'Grillz' | 'Chains' | 'Rings' | 'Pendants' | 'Custom';
+  category: 'Grillz' | 'Chains' | 'Rings' | 'Pendants' | 'Bracelets' | 'Custom';
   /** Consultation type preselected by "Enquire about this piece". */
   consultationType: ConsultationTypeId;
   material: string;
@@ -19,8 +19,8 @@ export interface Piece {
   details: { label: string; value: string }[];
   /** TODO: confirm with client — specs deliberately not invented. */
   toConfirm: string[];
-  /** [hero, detail] */
-  images: [ImageAsset, ImageAsset];
+  /** Hero first, then any other angles. One photo is enough. */
+  images: [ImageAsset, ...ImageAsset[]];
 }
 
 export const pieces: Piece[] = [
@@ -87,6 +87,28 @@ export const pieces: Piece[] = [
       'Price or starting price',
     ],
     images: [work.ringSquare, work.ringPortrait],
+  },
+  {
+    slug: 'four-aces-bracelet',
+    name: 'Four Aces Bracelet',
+    category: 'Bracelets',
+    consultationType: 'chains',
+    material: 'Gold · curb links · four ace plates',
+    summary: 'Four aces, one for every suit, set between heavy curb links.',
+    description: [
+      'Clubs, spades, hearts and diamonds: each ace is its own raised gold plate, hinged so the bracelet sits flat and moves with the wrist.',
+      'Curb links run out from either end, so it reads as a bold chain from one side and a winning hand from the other.',
+    ],
+    details: [],
+    toConfirm: [
+      'Gold purity and colour',
+      'Weight',
+      'Length and width',
+      'Solid or hollow links',
+      'Clasp type',
+      'Price or starting price',
+    ],
+    images: [work.braceletPortrait],
   },
 ];
 

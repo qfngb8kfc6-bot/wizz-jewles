@@ -42,7 +42,11 @@ const crops = [
   { use: 'bespoke: grillz 4:3', image: work.grillzLandscape, ratio: 4 / 3, maxCss: 500 },
   { use: 'bespoke: chain 4:3', image: work.chainLandscape, ratio: 4 / 3, maxCss: 500 },
   { use: 'bespoke: ring 4:3', image: work.ringSquare, ratio: 4 / 3, maxCss: 500 },
-  { use: 'more from the bench 4:3', image: work.grillzLandscape, ratio: 4 / 3, maxCss: 740 },
+  { use: 'more from the bench: grillz 3:2', image: work.grillzLandscape, ratio: 3 / 2, maxCss: 480 },
+  { use: 'home card: bracelet 4:5', image: work.braceletPortrait, ratio: 4 / 5, maxCss: 608 },
+  { use: 'collection: bracelet 4:5 (5 of 12 cols)', image: work.braceletPortrait, ratio: 4 / 5, maxCss: 600 },
+  { use: 'gallery: bracelet (capped at 36rem)', image: work.braceletPortrait, ratio: 1438 / 1917, maxCss: 576 },
+  { use: 'bespoke: bracelet 4:3', image: work.braceletPortrait, ratio: 4 / 3, maxCss: 360 },
 ];
 
 describe('no crop exceeds native resolution', () => {

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { Reveal } from '@/components/motion/reveal';
 import { SplitText } from '@/components/motion/split-text';
-import { DiamondFrame } from '@/components/sections/collection/piece-card';
+import { cardRatio, DiamondFrame } from '@/components/sections/collection/piece-card';
 import { CtaBand } from '@/components/sections/cta-band';
 import { PageHero } from '@/components/sections/page-hero';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,8 @@ export default function CollectionPage() {
         {pieces.map((piece, i) => {
           const flip = i % 2 === 1;
           const [hero] = piece.images;
+          // Portrait shots get a narrower 4:5 column so they stay sharp and don't tower over the text.
+          const portrait = hero.aspect === 'portrait';
           return (
             <article key={piece.slug} aria-labelledby={`piece-${piece.slug}`} className="container-lux">
               <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -40,13 +42,17 @@ export default function CollectionPage() {
                   transitionTypes={['nav-forward']}
                   data-cursor="View"
                   aria-label={`View ${piece.name}`}
-                  className={cn('group relative block bg-night p-3 sm:p-5 lg:col-span-7', flip && 'lg:order-2 lg:col-start-6')}
+                  className={cn(
+                    'group relative block bg-night p-3 sm:p-5',
+                    portrait ? 'lg:col-span-5' : 'lg:col-span-7',
+                    flip ? cn('lg:order-2', portrait ? 'lg:col-start-7' : 'lg:col-start-6') : portrait && 'lg:col-start-2',
+                  )}
                 >
                   <ViewTransition name={`piece-${piece.slug}`} share="morph" default="none">
                     <Photo
                       image={hero}
-                      ratio={hero.aspect === 'square' ? '1 / 1' : '3 / 2'}
-                      sizes="(min-width: 1024px) 56vw, 92vw"
+                      ratio={cardRatio[hero.aspect]}
+                      sizes={portrait ? '(min-width: 1024px) 40vw, 92vw' : '(min-width: 1024px) 56vw, 92vw'}
                       priority={i === 0}
                       glints
                       hoverZoom
@@ -55,7 +61,16 @@ export default function CollectionPage() {
                   <DiamondFrame />
                 </Link>
 
-                <div className={cn('lg:col-span-4', flip ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-9')}>
+                <div
+                  className={cn(
+                    'lg:col-span-4',
+                    flip
+                      ? cn('lg:order-1', portrait ? 'lg:col-start-2' : 'lg:col-start-1')
+                      : portrait
+                        ? 'lg:col-start-8'
+                        : 'lg:col-start-9',
+                  )}
+                >
                   <p className="label flex items-center gap-4 text-gold-bright">
                     <span className="font-display text-2xl tracking-normal text-gold/70 normal-case italic">0{i + 1}</span>
                     {piece.category}

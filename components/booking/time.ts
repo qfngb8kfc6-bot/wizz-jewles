@@ -30,11 +30,23 @@ export function fmtDateLong(iso: string, timeZone = STUDIO_TZ) {
   return `${get('weekday')} ${get('day')} ${get('month')} ${get('year')}`;
 }
 
-export function fmtTzName(iso: string, timeZone: string) {
-  const part = new Intl.DateTimeFormat('en-GB', { timeZone, timeZoneName: 'short' })
+function tzPart(iso: string, timeZone: string, timeZoneName: 'short' | 'shortOffset') {
+  return new Intl.DateTimeFormat('en-GB', { timeZone, timeZoneName })
     .formatToParts(new Date(iso))
-    .find((p) => p.type === 'timeZoneName');
-  return part?.value ?? timeZone;
+    .find((p) => p.type === 'timeZoneName')?.value;
+}
+
+/**
+ * Short time-zone label, e.g. "GMT", "BST" or "CET". London is always
+ * "GMT"/"BST", worked out from the UTC offset: ICU versions disagree on the
+ * short name (Node says "GMT", newer Chrome "GMT+0"), which would show an odd
+ * label and cause hydration mismatches on server-rendered pages.
+ */
+export function fmtTzName(iso: string, timeZone: string) {
+  const offset = tzPart(iso, timeZone, 'shortOffset');
+  if (timeZone === STUDIO_TZ) return offset === 'GMT' || offset === 'GMT+0' ? 'GMT' : 'BST';
+  const name = tzPart(iso, timeZone, 'short') ?? timeZone;
+  return name === 'GMT+0' || name === 'UTC' ? 'GMT' : name;
 }
 
 /** True when the visitor's wall-clock time for this instant differs from the studio's. */
